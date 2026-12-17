@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18062b">
+  <title>Новогодние лутбоксы</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { background: #18062b; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-x: hidden;
+      background: #18062b;
+    }
+    .landing {
+      position: relative;
+      flex: 0 0 auto;
+      width: min(max(100vw, 150vh), 240vw, 185vh);
+      width: min(max(100vw, 150svh), 240vw, 185svh);
+      isolation: isolate;
+    }
+    .cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .link {
+      position: absolute;
+      display: block;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color .13s ease;
+    }
+    /* Coordinates match the two buttons in the 1536 x 1024 image. */
+    .telegram {
+      left: 31.9661%;
+      top: 59.8633%;
+      width: 35.8724%;
+      height: 7.5195%;
+    }
+    .project {
+      left: 30.9245%;
+      top: 68.9453%;
+      width: 38.0208%;
+      height: 8.5938%;
+    }
+    @media (hover: hover) {
+      .link:hover { background-color: rgba(255,255,255,.09); }
+    }
+    .link:active { background-color: rgba(0,0,0,.15); }
+    .link:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    /* Full-bleed on desktop; only the empty lower part can be cropped. */
+    @media (min-width: 700px) {
+      body {
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+      }
+    }
+    /* Extra-wide displays: fill the margins with the matching ambient glow. */
+    @media (min-aspect-ratio: 37/20) and (min-width: 700px) {
+      body {
+        background:
+          radial-gradient(ellipse at 18% 28%, #34094d 0%, transparent 42%),
+          radial-gradient(ellipse at 82% 28%, #34094d 0%, transparent 42%),
+          #18062b;
+      }
+      .cover {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .link { transition: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="compact.css">
+</head>
+<body>
+  <main class="landing">
+    <img class="cover" src="cover.webp" width="1536" height="1024"
+         alt="Новогодние лутбоксы. Бонус 600%, +500 FS новым игрокам, быстрые выплаты."
+         fetchpriority="high">
+
+    <!-- 1. Вставь свою ссылку на Telegram вместо #telegram -->
+    <a class="link telegram" href="#telegram" aria-label="Перейти в Telegram"></a>
+
+    <!-- 2. Вставь свою ссылку на проект вместо #project -->
+    <a class="link project" href="#project" aria-label="Перейти на сайт"></a>
+  </main>
+</body>
+</html>
